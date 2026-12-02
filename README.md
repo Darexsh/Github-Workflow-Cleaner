@@ -21,15 +21,15 @@ Browse repositories available to your GitHub account, load their workflow runs, 
 The dashboard also shows run totals and keeps an activity log you can copy or clear.
 
 > [!WARNING]
-> Deleting a workflow run is permanent. GitHub also removes that run's logs and artifacts. Check **To delete** and the confirmation dialog before continuing. Active runs are excluded.
+> Deleting a workflow run is permanent. GitHub also removes that run's logs and artifacts. The initial filters are **All workflows** and **All runs**, so check **To delete** and the confirmation dialog before continuing. Active runs are excluded.
 
 ## Quick start
 
 ### Requirements
 
-- Python 3 with Tkinter available.
+- Python 3.8 or newer is recommended, with Tkinter available. The script's `datetime.fromisoformat()` usage sets a technical minimum of Python 3.7.
 - [GitHub CLI](https://cli.github.com/) installed and available as `gh` to use GitHub features. The window can still open without it.
-- A GitHub account with access to the repositories you want to manage and permission to delete their workflow runs.
+- A GitHub account with access to the repositories you want to manage and permission to delete their workflow runs. Read access alone is not enough.
 - An internet connection.
 
 The app uses Python's standard library; there are no `pip` packages to install.
@@ -69,7 +69,8 @@ The app deletes GitHub Actions run records through the GitHub API. GitHub also r
 - Deletion is permanent and requires confirmation; the dialog defaults to **No**.
 - Active runs are excluded from deletion.
 - The app prevents closing while a cleanup is running.
-- Runs are deleted one at a time. Large cleanups can take time; failed requests are reported but not retried automatically.
+- The app does not back up run logs or artifacts before deletion.
+- Runs are deleted one at a time. Large cleanups can take time and may encounter GitHub API rate limits; failed requests are reported but not retried automatically.
 
 ## Account and privacy
 
