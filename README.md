@@ -28,7 +28,7 @@ The dashboard also shows run totals and keeps an activity log you can copy or cl
 ### Requirements
 
 - Python 3 with Tkinter available.
-- [GitHub CLI](https://cli.github.com/) installed and available as `gh`.
+- [GitHub CLI](https://cli.github.com/) installed and available as `gh` to use GitHub features. The window can still open without it.
 - A GitHub account with access to the repositories you want to manage and permission to delete their workflow runs.
 - An internet connection.
 
@@ -36,15 +36,15 @@ The app uses Python's standard library; there are no `pip` packages to install.
 
 ### Run the app
 
-From this directory, launch the script with Python:
+The app runs on Windows and Linux when Python and Tkinter are available. From this directory, launch it with:
 
 ```bash
-python Github-Workflow-Cleaner.pyw
+python3 Github-Workflow-Cleaner.pyw
 ```
 
-On Windows, you can also open the `.pyw` file directly or run it with `pythonw` to avoid a console window. On Linux, install your distribution's Tkinter package if `tkinter` is missing.
+On Windows, open the `.pyw` file directly or run `pythonw Github-Workflow-Cleaner.pyw` to avoid a console window. On Linux, install your distribution's Tkinter package if `tkinter` is missing.
 
-If the GitHub CLI is not already authenticated, the app offers browser-based device login. After connecting, choose an owner and repository, load the runs, and set your filters.
+If the GitHub CLI is missing, the app still starts and offers to open its download page. If `gh` is installed but not authenticated, the app offers browser-based device login. After connecting, choose an owner and repository, load the runs, and set your filters.
 
 ## Cleanup filters
 
