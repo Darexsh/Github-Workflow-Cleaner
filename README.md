@@ -48,17 +48,28 @@ If the GitHub CLI is missing, the app still starts and offers to open its downlo
 
 ## Cleanup filters
 
-The workflow selector can narrow any filter to one workflow. The app only includes completed runs in the deletion preview.
+The workflow selector can narrow any filter to one workflow. The app only selects completed runs for deletion and sorts the run list newest-first.
 
 | Filter | Runs selected for deletion |
 | --- | --- |
-| **All runs** | Every completed run for the selected repository and workflow. |
+| **All runs** | Every completed run, regardless of conclusion, for the selected repository and workflow. |
 | **Failed runs** | Completed runs whose conclusion is failure. |
 | **Successful runs** | Completed runs whose conclusion is success. |
 | **Older than X days** | Completed runs created before the selected age. |
-| **Keep latest X runs** | Completed runs after the newest X runs in the selected scope. |
+| **Keep latest X runs** | Completed runs outside the newest X runs in the selected scope. Active runs can count toward the X kept, but are never deleted. |
 
-Before deletion, the app displays the repository, workflow, filter, and number of runs that will be removed. During a cleanup, **Cancel** stops the operation after the current GitHub request finishes.
+When **All workflows** is selected, **Keep latest X runs** applies across the repository as a whole. Choose a specific workflow to retain X runs within that workflow.
+
+Before deletion, the app displays the repository, workflow, filter, and number of runs that will be removed. **To delete** is a count preview, not a run-by-run checklist. During cleanup, **Cancel** stops the operation after the current GitHub request finishes.
+
+## Deletion scope and safeguards
+
+The app deletes GitHub Actions run records through the GitHub API. GitHub also removes the associated logs and artifacts. Repository files, workflow YAML files, commits, and branches are not deleted.
+
+- Deletion is permanent and requires confirmation; the dialog defaults to **No**.
+- Active runs are excluded from deletion.
+- The app prevents closing while a cleanup is running.
+- Runs are deleted one at a time. Large cleanups can take time; failed requests are reported but not retried automatically.
 
 ## Account and privacy
 
